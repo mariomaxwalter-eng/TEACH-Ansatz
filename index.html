@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEACCH-Ansatz – Prinzipien und Materialien</title>
+  <meta name="description" content="Übersichtliche Infoseite zum TEACCH-Ansatz mit Prinzipien, Materialideen und Einsatzmöglichkeiten für die Kita und pädagogische Praxis." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=zodiak@400,700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+
+      --color-bg: #f7f6f2;
+      --color-surface: #f9f8f5;
+      --color-surface-2: #fbfbf9;
+      --color-surface-offset: #edeae5;
+      --color-border: #d4d1ca;
+      --color-divider: #dcd9d5;
+      --color-text: #28251d;
+      --color-text-muted: #66645f;
+      --color-text-faint: #9a9893;
+      --color-primary: #01696f;
+      --color-primary-hover: #0c4e54;
+      --color-primary-highlight: #d7ece9;
+      --color-success: #437a22;
+      --color-orange: #da7101;
+      --color-blue: #006494;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.25rem;
+      --radius-full: 9999px;
+      --shadow-sm: 0 1px 2px rgba(40, 37, 29, 0.06);
+      --shadow-md: 0 10px 28px rgba(40, 37, 29, 0.08);
+      --content-default: 1100px;
+      --font-body: 'Satoshi', 'Inter', sans-serif;
+      --font-display: 'Zodiak', Georgia, serif;
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #171614;
+      --color-surface: #1c1b19;
+      --color-surface-2: #201f1d;
+      --color-surface-offset: #22211f;
+      --color-border: #393836;
+      --color-divider: #262523;
+      --color-text: #ece8df;
+      --color-text-muted: #b1aea7;
+      --color-text-faint: #7f7c75;
+      --color-primary: #4f98a3;
+      --color-primary-hover: #77b9c3;
+      --color-primary-highlight: #233336;
+      --color-success: #83b463;
+      --color-orange: #fdab43;
+      --color-blue: #79b7db;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --color-bg: #171614;
+        --color-surface: #1c1b19;
+        --color-surface-2: #201f1d;
+        --color-surface-offset: #22211f;
+        --color-border: #393836;
+        --color-divider: #262523;
+        --color-text: #ece8df;
+        --color-text-muted: #b1aea7;
+        --color-text-faint: #7f7c75;
+        --color-primary: #4f98a3;
+        --color-primary-hover: #77b9c3;
+        --color-primary-highlight: #233336;
+        --color-success: #83b463;
+        --color-orange: #fdab43;
+        --color-blue: #79b7db;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      color: var(--color-text);
+      background: radial-gradient(circle at top right, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 28%), var(--color-bg);
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; }
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+    }
+    .skip-link:focus {
+      left: var(--space-4);
+      top: var(--space-4);
+      background: var(--color-surface-2);
+      padding: var(--space-3) var(--space-4);
+      z-index: 999;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+    }
+    .container {
+      width: min(calc(100% - 2rem), var(--content-default));
+      margin-inline: auto;
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      min-height: 4.5rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .brand-mark {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.9rem;
+      background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-blue) 55%, var(--color-primary)));
+      color: white;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+      flex: 0 0 auto;
+    }
+    .brand-mark svg { width: 1.45rem; height: 1.45rem; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .theme-toggle {
+      min-width: 44px;
+      min-height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+    .theme-toggle:hover { transform: translateY(-1px); background: var(--color-surface-2); }
+    .hero {
+      padding-block: clamp(var(--space-12), 10vw, var(--space-20));
+    }
+    .hero-grid {
+      display: grid;
+      gap: var(--space-8);
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-full);
+      background: var(--color-primary-highlight);
+      color: var(--color-primary);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      max-width: 12ch;
+      margin-top: var(--space-4);
+      margin-bottom: var(--space-5);
+    }
+    h2 {
+      font-size: var(--text-xl);
+      font-family: var(--font-display);
+      margin-bottom: var(--space-4);
+    }
+    h3 {
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-3);
+    }
+    p {
+      margin: 0;
+      color: var(--color-text-muted);
+      max-width: 68ch;
+    }
+    .hero-copy p {
+      font-size: var(--text-base);
+    }
+    .hero-cards {
+      display: grid;
+      gap: var(--space-4);
+    }
+    .mini-card, .card, .timeline-step, .material-card, .callout {
+      border: 1px solid color-mix(in srgb, var(--color-border) 85%, transparent);
+      background: color-mix(in srgb, var(--color-surface) 92%, white 8%);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+    }
+    .mini-card {
+      padding: var(--space-5);
+    }
+    .mini-card strong {
+      display: block;
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-2);
+      color: var(--color-text);
+    }
+    .mini-card span {
+      display: block;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+    section {
+      padding-block: clamp(var(--space-10), 7vw, var(--space-16));
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-3);
+      margin-bottom: var(--space-8);
+    }
+    .principles {
+      display: grid;
+      gap: var(--space-5);
+    }
+    .card {
+      padding: var(--space-6);
+    }
+    .principle-icon {
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-lg);
+      display: grid;
+      place-items: center;
+      margin-bottom: var(--space-4);
+    }
+    .principle-icon svg { width: 1.5rem; height: 1.5rem; }
+    .icon-teal { background: color-mix(in srgb, var(--color-primary) 16%, transparent); color: var(--color-primary); }
+    .icon-orange { background: color-mix(in srgb, var(--color-orange) 18%, transparent); color: var(--color-orange); }
+    .icon-blue { background: color-mix(in srgb, var(--color-blue) 16%, transparent); color: var(--color-blue); }
+    .card ul, .material-card ul {
+      margin: var(--space-4) 0 0;
+      padding-left: 1.1rem;
+      color: var(--color-text-muted);
+    }
+    .diagram {
+      display: grid;
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+    .timeline-step {
+      padding: var(--space-5);
+      position: relative;
+      overflow: hidden;
+    }
+    .timeline-step::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 6px;
+      background: linear-gradient(to bottom, var(--color-primary), color-mix(in srgb, var(--color-blue) 65%, var(--color-primary)));
+    }
+    .timeline-step strong {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--color-text);
+      margin-bottom: var(--space-2);
+    }
+    .materials-grid {
+      display: grid;
+      gap: var(--space-5);
+    }
+    .material-card {
+      padding: var(--space-6);
+      display: grid;
+      gap: var(--space-4);
+    }
+    .material-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-full);
+      background: var(--color-surface-offset);
+      border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+      font-size: var(--text-xs);
+      color: var(--color-text);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .when-box {
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface-offset);
+      border: 1px dashed color-mix(in srgb, var(--color-border) 90%, transparent);
+    }
+    .when-box strong {
+      color: var(--color-text);
+      display: block;
+      margin-bottom: var(--space-1);
+      font-size: var(--text-sm);
+    }
+    .visual-grid {
+      display: grid;
+      gap: var(--space-5);
+    }
+    .callout {
+      padding: var(--space-6);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary-highlight) 65%, var(--color-surface) 35%), var(--color-surface));
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+    .legend i {
+      width: 0.85rem;
+      height: 0.85rem;
+      border-radius: var(--radius-full);
+      display: inline-block;
+    }
+    .footer {
+      padding-block: var(--space-8) var(--space-12);
+      border-top: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+      color: var(--color-text-muted);
+    }
+    .footer p { font-size: var(--text-sm); }
+
+    @media (min-width: 760px) {
+      .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+      .principles {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .diagram {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .materials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .visual-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    @media (max-width: 759px) {
+      .header-inner {
+        min-height: 4rem;
+      }
+      h1 { max-width: 14ch; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#inhalt" class="skip-link">Zum Inhalt springen</a>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Zum Seitenanfang">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="5" width="16" height="14" rx="3"></rect>
+            <path d="M8 9h8"></path>
+            <path d="M8 13h5"></path>
+          </svg>
+        </span>
+        <span>TEACCH kompakt</span>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Darstellungsmodus wechseln">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="hero container" id="top">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Infoseite für Unterricht und Praxis</span>
+          <h1>Die Prinzipien und Materialien des TEACCH-Ansatzes auf einen Blick</h1>
+          <p>Diese Seite visualisiert die Grundidee von TEACCH: pädagogische Umgebungen so zu gestalten, dass Kinder mit Autismus mehr Orientierung, Sicherheit und Selbstständigkeit im Alltag erleben können.</p>
+        </div>
+        <div class="hero-cards" aria-label="Kernziele des Ansatzes">
+          <article class="mini-card">
+            <strong>Struktur gibt Sicherheit</strong>
+            <span>Klare Räume, feste Abläufe und verständliche Materialien entlasten im Alltag.</span>
+          </article>
+          <article class="mini-card">
+            <strong>Visualisierung macht verständlich</strong>
+            <span>Bilder, Symbole und Schrittfolgen ersetzen oder ergänzen komplexe Sprache.</span>
+          </article>
+          <article class="mini-card">
+            <strong>Individualisierung bleibt zentral</strong>
+            <span>Materialien werden an Entwicklungsstand, Interessen und Bedürfnisse einzelner Kinder angepasst.</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Die drei Grundprinzipien</h2>
+          <p>TEACCH verbindet visuelle Hilfen, eine gut lesbare Umgebung und individuelle Anpassungen. So wird der Tagesablauf verständlicher und vorhersehbarer.</p>
+        </div>
+        <div class="principles">
+          <article class="card">
+            <div class="principle-icon icon-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h16"></path>
+                <path d="M4 12h10"></path>
+                <path d="M4 17h7"></path>
+              </svg>
+            </div>
+            <h3>Strukturierung</h3>
+            <p>Räume, Zeiten und Handlungen werden klar gegliedert. Das Kind erkennt leichter, wo etwas stattfindet, wann etwas beginnt und was als Nächstes kommt.</p>
+            <ul>
+              <li>Räumliche Struktur: klar markierte Bereiche, beschriftete Regale, feste Plätze</li>
+              <li>Zeitliche Struktur: Tagespläne, Anfangs- und Endroutinen, Time-Timer</li>
+              <li>Handlungsstruktur: Aufgaben in überschaubare Einzelschritte aufteilen</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="principle-icon icon-orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="5" width="16" height="14" rx="2"></rect>
+                <path d="M8 9h8"></path>
+                <path d="M8 13h5"></path>
+              </svg>
+            </div>
+            <h3>Visualisierung</h3>
+            <p>Informationen werden sichtbar gemacht. Symbole, Fotos, Realgegenstände oder Bildkarten sind oft eindeutiger und beständiger als gesprochene Sprache.</p>
+            <ul>
+              <li>Tagesabläufe über Bildkarten darstellen</li>
+              <li>Handlungsschritte als Sequenz visualisieren</li>
+              <li>Material- und Raumfunktionen mit Symbolen markieren</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="principle-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3"></circle>
+                <path d="M5 19c1.8-3.2 4.1-4.8 7-4.8s5.2 1.6 7 4.8"></path>
+              </svg>
+            </div>
+            <h3>Individualisierung</h3>
+            <p>Jedes Material wird auf das einzelne Kind abgestimmt. Entscheidend sind Entwicklungsstand, Wahrnehmung, Sprache, Interessen und Unterstützungsbedarf.</p>
+            <ul>
+              <li>Foto statt Symbol, wenn das Kind konkretere Hinweise braucht</li>
+              <li>Wenige statt vieler Schritte bei hohem Unterstützungsbedarf</li>
+              <li>Lieblingsinteressen gezielt motivierend einsetzen</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container visual-grid">
+        <div>
+          <div class="section-head">
+            <h2>So wirkt TEACCH im Alltag</h2>
+            <p>Das Grundprinzip lässt sich als einfacher Ablauf lesen: erst Orientierung schaffen, dann Aufgaben verständlich machen und dadurch Selbstständigkeit fördern.</p>
+          </div>
+          <div class="diagram" aria-label="Visualisierter Ablauf des TEACCH-Ansatzes">
+            <article class="timeline-step">
+              <strong>1 · Orientierung</strong>
+              <p>Das Kind sieht, wo es ist, was dort passiert und welche Materialien dorthin gehören.</p>
+            </article>
+            <article class="timeline-step">
+              <strong>2 · Vorhersagbarkeit</strong>
+              <p>Der Ablauf wird über Symbole, Rituale und klare Reihenfolgen transparent gemacht.</p>
+            </article>
+            <article class="timeline-step">
+              <strong>3 · Selbstständigkeit</strong>
+              <p>Durch klare Hinweise kann das Kind Aufgaben eher alleine bewältigen und erlebt Kompetenz.</p>
+            </article>
+          </div>
+        </div>
+        <aside class="callout">
+          <h3>Merksatz</h3>
+          <p>TEACCH bedeutet nicht: „mehr Material“. Es bedeutet vor allem, Umwelt, Kommunikation und Abläufe so zu gestalten, dass sie für das einzelne Kind lesbar werden.</p>
+          <div class="legend" aria-label="Legende der Farbcodes">
+            <span><i style="background: var(--color-primary);"></i> Struktur</span>
+            <span><i style="background: var(--color-orange);"></i> Visualisierung</span>
+            <span><i style="background: var(--color-blue);"></i> Individualisierung</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Materialideen für die Praxis</h2>
+          <p>Die folgenden Beispiele zeigen typische TEACCH-Materialien mit Ziel, Einsatzzeitpunkt und visualisierter Funktion. Sie lassen sich gut für Kita, Grundschule oder heilpädagogische Settings anpassen.</p>
+        </div>
+        <div class="materials-grid">
+          <article class="material-card">
+            <div class="material-top">
+              <div>
+                <h3>Visueller Tagesplan</h3>
+                <p>Bildkarten oder Fotos zeigen die Reihenfolge des Tages.</p>
+              </div>
+              <span class="tag">Zeitstruktur</span>
+            </div>
+            <div class="when-box">
+              <strong>Wann?</strong>
+              <p>Morgens beim Ankommen, vor Übergängen und immer dann, wenn sich der Ablauf ändert.</p>
+            </div>
+            <ul>
+              <li><strong>Wozu?</strong> Orientierung und Vorhersagbarkeit schaffen</li>
+              <li><strong>Visualisierung:</strong> Symbole, Fotos, Klettkarten, Magnettafel</li>
+              <li><strong>Individualisierung:</strong> reales Foto, Symbol oder Gegenstand je nach Abstraktionsniveau</li>
+            </ul>
+          </article>
+
+          <article class="material-card">
+            <div class="material-top">
+              <div>
+                <h3>Schritt-für-Schritt-Streifen</h3>
+                <p>Kleine Bildfolgen für Handlungen wie Hände waschen oder Anziehen.</p>
+              </div>
+              <span class="tag">Handlungsstruktur</span>
+            </div>
+            <div class="when-box">
+              <strong>Wann?</strong>
+              <p>Direkt am Ort der Handlung, also am Waschbecken, an der Garderobe oder am Basteltisch.</p>
+            </div>
+            <ul>
+              <li><strong>Wozu?</strong> Mehrschrittige Abläufe verständlich und selbstständig bearbeitbar machen</li>
+              <li><strong>Visualisierung:</strong> nummerierte Bildabfolge oder umklappbare Karten</li>
+              <li><strong>Individualisierung:</strong> Anzahl der Schritte und Bildart anpassen</li>
+            </ul>
+          </article>
+
+          <article class="material-card">
+            <div class="material-top">
+              <div>
+                <h3>Tisch-Set zum Essen</h3>
+                <p>Eine visuelle Platzhilfe zeigt, wohin Teller, Becher und Besteck gehören.</p>
+              </div>
+              <span class="tag">Raumstruktur</span>
+            </div>
+            <div class="when-box">
+              <strong>Wann?</strong>
+              <p>Vor und während der Mahlzeiten sowie beim Tischdecken mit Kindern.</p>
+            </div>
+            <ul>
+              <li><strong>Wozu?</strong> Orientierung am Platz, Entlastung bei sozialen und organisatorischen Anforderungen</li>
+              <li><strong>Visualisierung:</strong> Umrisse, Fotos oder Symbolfelder auf dem Platz</li>
+              <li><strong>Individualisierung:</strong> reduzierte Variante mit nur zwei bis drei Elementen möglich</li>
+            </ul>
+          </article>
+
+          <article class="material-card">
+            <div class="material-top">
+              <div>
+                <h3>Fertig-Box / Arbeitsstation</h3>
+                <p>Material liegt links bereit und wandert nach Bearbeitung in eine sichtbare „Fertig“-Box.</p>
+              </div>
+              <span class="tag">Materialstruktur</span>
+            </div>
+            <div class="when-box">
+              <strong>Wann?</strong>
+              <p>In Förderzeiten, Freiarbeit oder ruhigen Einzelarbeitsphasen.</p>
+            </div>
+            <ul>
+              <li><strong>Wozu?</strong> Einen klaren Anfang und ein sichtbares Ende von Aufgaben markieren</li>
+              <li><strong>Visualisierung:</strong> Start- und Fertigbereich klar voneinander trennen</li>
+              <li><strong>Individualisierung:</strong> Aufgabenmenge und Schwierigkeitsgrad anpassen</li>
+            </ul>
+          </article>
+
+          <article class="material-card">
+            <div class="material-top">
+              <div>
+                <h3>Aufräumplan mit Regalbildern</h3>
+                <p>Fotos auf Kisten und Regalen zeigen, was wohin gehört.</p>
+              </div>
+              <span class="tag">Raum + Handlung</span>
+            </div>
+            <div class="when-box">
+              <strong>Wann?</strong>
+              <p>Vor und während des Aufräumens, besonders nach dem Freispiel.</p>
+            </div>
+            <ul>
+              <li><strong>Wozu?</strong> Aufräumregeln sichtbar machen und Konflikte reduzieren</li>
+              <li><strong>Visualisierung:</strong> Regalbeschriftungen, Fotoetiketten, kurzer Aufräumstreifen</li>
+              <li><strong>Individualisierung:</strong> einzelnes Kind übernimmt einen klar definierten Bereich</li>
+            </ul>
+          </article>
+
+          <article class="material-card">
+            <div class="material-top">
+              <div>
+                <h3>Rückzugs- oder Ruheplatzkarte</h3>
+                <p>Ein Symbol zeigt, wo das Kind sich bei Überforderung zurückziehen kann.</p>
+              </div>
+              <span class="tag">Selbstregulation</span>
+            </div>
+            <div class="when-box">
+              <strong>Wann?</strong>
+              <p>Bei Reizüberflutung, in Übergängen, nach hoher Lautstärke oder bei sichtbarer Anspannung.</p>
+            </div>
+            <ul>
+              <li><strong>Wozu?</strong> Reizreduktion und selbstständiges Nutzen eines sicheren Ortes ermöglichen</li>
+              <li><strong>Visualisierung:</strong> Symbol an der Ecke, Karte am Tagesplan, Kopfhörer- oder Ruhezeichen</li>
+              <li><strong>Individualisierung:</strong> je nach Kind mit Decke, Kissen, Timer oder Kopfhörern ergänzen</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Einfaches Anwendungsbeispiel für die Kita</h2>
+          <p>Die folgende Kombination zeigt, wie mehrere TEACCH-Elemente in einer Alltagssituation zusammenspielen können.</p>
+        </div>
+        <div class="callout">
+          <h3>Situation: Ankommen am Morgen</h3>
+          <ul>
+            <li>Am Eingang hängt ein visueller Tagesplan mit den ersten Schritten des Morgens.</li>
+            <li>An der Garderobe zeigt ein kleiner Bildstreifen: Jacke ausziehen, Schuhe wechseln, Tasche an den Platz.</li>
+            <li>Der Sitzplatz im Morgenkreis ist durch Foto oder Symbol gekennzeichnet.</li>
+            <li>Wenn das Kind überlastet wirkt, ist der Ruheplatz als feste Option sichtbar markiert.</li>
+          </ul>
+          <p style="margin-top: var(--space-4);">So greifen Strukturierung, Visualisierung und Individualisierung direkt ineinander.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Erstellt als kompakte Infoseite für Unterricht, Ausbildung und pädagogische Praxis. Die Inhalte lassen sich als Grundlage für Präsentationen, Arbeitsblätter oder Gruppenarbeiten nutzen.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const button = document.querySelector('[data-theme-toggle]');
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+
+      function renderIcon(mode) {
+        button.innerHTML = mode === 'dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+        button.setAttribute('aria-label', mode === 'dark' ? 'Zu hellem Modus wechseln' : 'Zu dunklem Modus wechseln');
+      }
+
+      renderIcon(theme);
+      button.addEventListener('click', function () {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        renderIcon(theme);
+      });
+    })();
+  </script>
+</body>
+</html>
